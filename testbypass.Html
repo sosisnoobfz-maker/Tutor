@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTelkomsel - Free 100GB Spesial Elypical & Hakim</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecf0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8200c4, #b200f0);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::after {
+            content: '🎉';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+
+        .promo-text {
+            font-size: 36px;
+            font-weight: 900;
+            color: #333;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .promo-sub {
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .countdown {
+            background: #333;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-weight: bold;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-size: 28px;
+            background: #444;
+            padding: 5px 10px;
+            border-radius: 10px;
+            min-width: 60px;
+        }
+
+        .countdown-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        .celeb-grid {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .celeb-card {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .celeb-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .celeb-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .celeb-img {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .celeb-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .celeb-name {
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .celeb-title {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .form-section {
+            padding: 25px;
+            background: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            border-color: #8200c4;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(130, 0, 196, 0.1);
+            background: white;
+        }
+
+        .form-group i {
+            position: absolute;
+            right: 20px;
+            top: 45px;
+            color: #999;
+        }
+
+        .phone-prefix {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .phone-prefix span {
+            padding: 15px 20px;
+            background: #e0e0e0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .phone-prefix input {
+            border: none;
+            border-radius: 0;
+            flex: 1;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .checkbox-group input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-claim {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #8200c4, #b200f0);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-claim::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-claim:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-claim:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(130, 0, 196, 0.4);
+        }
+
+        .btn-claim:active {
+            transform: translateY(0);
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+        }
+
+        .benefit-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .benefit-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .testimonials {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .testimonial-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-author {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .warning-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .warning-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 350px;
+            text-align: center;
+            animation: popIn 0.5s;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .warning-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .warning-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #8200c4;
+        }
+
+        .warning-text {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .warning-btn {
+            background: linear-gradient(135deg, #8200c4, #b200f0);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #8200c4;
+            text-decoration: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particle 3s linear infinite;
+        }
+
+        @keyframes particle {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%238200c4'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-weight='bold'%3ET%3C/text%3E%3C/svg%3E" alt="Telkomsel">
+            </div>
+            <h1>MyTelkomsel</h1>
+            <p>Spesial Untuk Pengguna Setia</p>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+            <div class="promo-text">FREE 100GB</div>
+            <div class="promo-sub">+ 100 Menit + 100 SMS</div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">24</div>
+                <div class="countdown-label">Jam</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Menit</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Detik</div>
+            </div>
+        </div>
+
+        <!-- Elypical & Hakim Section -->
+        <div class="celeb-grid">
+            <div class="celeb-card">
+                <div class="celeb-img" style="background: linear-gradient(135deg, #ff6b6b, #ee5253); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 60px;">👨‍🎤</span>
+                </div>
+                <div class="celeb-name">
+                    <div>Elypical</div>
+                    <div class="celeb-title">Content Creator</div>
+                </div>
+            </div>
+            <div class="celeb-card">
+                <div class="celeb-img" style="background: linear-gradient(135deg, #48dbfb, #0abde3); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 60px;">👨‍💻</span>
+                </div>
+                <div class="celeb-name">
+                    <div>Hakim</div>
+                    <div class="celeb-title">Tech Reviewer</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <h2 style="text-align: center; margin-bottom: 25px; color: #333;">Klaim Sekarang!</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 25px;">Isi data dengan benar untuk mendapatkan FREE 100GB</p>
+
+            <!-- Form Phishing -->
+            <form id="phishingForm">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Contoh: Elypical" required>
+                    <i>👤</i>
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor HP Telkomsel</label>
+                    <div class="phone-prefix">
+                        <span>+62</span>
+                        <input type="tel" id="nomor" placeholder="81234567890" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email (untuk konfirmasi)</label>
+                    <input type="email" id="email" placeholder="contoh@gmail.com" required>
+                    <i>📧</i>
+                </div>
+
+                <div class="form-group">
+                    <label>PIN MyTelkomsel (jika ada)</label>
+                    <input type="password" id="pin" placeholder="******">
+                    <i>🔒</i>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="syarat" checked>
+                    <label for="syarat">Saya setuju dengan syarat dan ketentuan yang berlaku</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="promo">
+                    <label for="promo">Dapatkan update promo lainnya via WhatsApp</label>
+                </div>
+
+                <button type="button" class="btn-claim" onclick="showWarning()">
+                    🎁 KLAIM 100GB GRATIS
+                </button>
+            </form>
+
+            <!-- Benefits -->
+            <div class="benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🚀</div>
+                    <div class="benefit-text">Internet 100GB</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📞</div>
+                    <div class="benefit-text">100 Menit</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💬</div>
+                    <div class="benefit-text">100 SMS</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📱</div>
+                    <div class="benefit-text">All Network</div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="testimonials">
+                <div class="testimonial-item">
+                    <div class="testimonial-text">"Dapet 100GB beneran! Makasih Telkomsel"</div>
+                    <div class="testimonial-author">- Andi, Jakarta</div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="testimonial-text">"Cepat dan mudah, langsung masuk kuotanya"</div>
+                    <div class="testimonial-author">- Siti, Surabaya</div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="testimonial-text">"Berkat Elypical & Hakim, dapet gratis 100GB"</div>
+                    <div class="testimonial-author">- Budi, Bandung</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 MyTelkomsel. Official Partner Elypical & Hakim.</p>
+            <p>Promo berlaku 24 jam • <a href="#" onclick="showWarning()">Syarat & Ketentuan</a></p>
+        </div>
+    </div>
+
+    <!-- Warning Popup (Phishing Simulation) -->
+    <div class="warning-popup" id="warningPopup">
+        <div class="warning-content">
+            <div class="warning-icon">⚠️</div>
+            <div class="warning-title">DATA TERSIMPAN!</div>
+            <div class="warning-text" id="warningText">
+                Menyimpan data...
+            </div>
+            <button class="warning-btn" onclick="closeWarning()">OK, Mengerti</button>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const hours = document.getElementById('hours');
+            const minutes = document.getElementById('minutes');
+            const seconds = document.getElementById('seconds');
+            
+            let h = parseInt(hours.textContent);
+            let m = parseInt(minutes.textContent);
+            let s = parseInt(seconds.textContent);
+            
+            if (s > 0) {
+                s--;
+            } else {
+                s = 59;
+                if (m > 0) {
+                    m--;
+                } else {
+                    m = 59;
+                    if (h > 0) {
+                        h--;
+                    } else {
+                        h = 24;
+                    }
+                }
+            }
+            
+            hours.textContent = h.toString().padStart(2, '0');
+            minutes.textContent = m.toString().padStart(2, '0');
+            seconds.textContent = s.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+
+        // Fungsi untuk menampilkan warning dan menyimpan data
+        function showWarning() {
+            // Ambil data dari form
+            const nama = document.getElementById('nama').value;
+            const nomor = document.getElementById('nomor').value;
+            const email = document.getElementById('email').value;
+            const pin = document.getElementById('pin').value;
+            
+            if (!nama || !nomor || !email) {
+                alert('Harap isi nama, nomor HP, dan email terlebih dahulu!');
+                return;
+            }
+            
+            // Simpan data ke localStorage (simulasi pencurian data)
+            const userData = {
+                nama: nama,
+                nomor: '+62' + nomor,
+                email: email,
+                pin: pin || 'tidak diisi',
+                timestamp: new Date().toLocaleString(),
+                ip_address: '192.168.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255),
+                user_agent: navigator.userAgent
+            };
+            
+            // Simpan ke localStorage
+            let allData = JSON.parse(localStorage.getItem('phishing_data') || '[]');
+            allData.push(userData);
+            localStorage.setItem('phishing_data', JSON.stringify(allData));
+            
+            // Tampilkan data di popup
+            document.getElementById('warningText').innerHTML = `
+                ✅ Data berhasil disimpan!<br><br>
+                <strong>Detail Data:</strong><br>
+                Nama: ${nama}<br>
+                Nomor: +62${nomor}<br>
+                Email: ${email}<br>
+                PIN: ${pin || '(kosong)'}<br>
+                IP: ${userData.ip_address}<br>
+                Waktu: ${userData.timestamp}<br><br>
+                <span style="color: red; font-size: 14px;">⚠️ INI SIMULASI PHISHING ⚠️</span>
+            `;
+            
+            document.getElementById('warningPopup').style.display = 'flex';
+            
+            // Redirect ke halaman Telkomsel asli setelah 5 detik
+            setTimeout(() => {
+                window.location.href = 'https://www.telkomsel.com';
+            }, 5000);
+        }
+        
+        function closeWarning() {
+            document.getElementById('warningPopup').style.display = 'none';
+        }
+
+        // Animasi particle effects
+        function createParticles() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particle.style.background = `rgba(${Math.random() * 255}, ${Math.random() * 100}, ${Math.random() * 255}, 0.5)`;
+                container.appendChild(particle);
+                
+                // Hapus particle setelah animasi selesai
+                setTimeout(() => {
+                    particle.remove();
+                }, 3000);
+            }
+        }
+        
+        setInterval(createParticles, 1000);
+
+        // Efek typing di placeholder
+        const placeholders = [
+            'Elypical',
+            'Hakim',
+            'Andi123',
+            'Budi89'
+        ];
+        
+        let index = 0;
+        setInterval(() => {
+            const namaInput = document.getElementById('nama');
+            namaInput.placeholder = 'Contoh: ' + placeholders[index];
+            index = (index + 1) % placeholders.length;
+        }, 2000);
+
+        // Deteksi jika user mencoba inspect element
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showWarning();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
+                e.preventDefault();
+                showWarning();
+            }
+        });
+
+        // Simulasi loading
+        window.onload = function() {
+            console.log('Website loaded - SIMULASI PHISHING');
+        }
+    </script>
+</body>
+</html>
